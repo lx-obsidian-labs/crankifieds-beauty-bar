@@ -3,7 +3,7 @@
 **Development stage:** Active Development — functionality exists, but release readiness is not independently verified.  
 **CI blocker (2026-11-07):** [Verify application run 42397057238](https://github.com/lx-obsidian-labs/crankifieds-beauty-bar/actions/runs/42397057238) failed at the **TypeScript** step on commit `b6b83db40b060c87c2bf5b6289cbaa7f76514c8e`. Do not claim passing CI until a later successful run is verified.  
 **Verification:** Typecheck, lint and build gates configured in GitHub Actions; successful runs are not yet confirmed.  
-**Next milestone:** Verify the PostgreSQL exclusion constraint against concurrent booking requests and existing data, add admin authorization tests, and verify mobile and accessibility behavior. Database-level overlap prevention is implemented but has not yet been independently integration-tested.
+**Next milestone:** Verify the PostgreSQL exclusion constraint against concurrent booking requests and existing data, align its fixed 15-minute buffer with the configurable availability setting, add admin authorization tests, and verify mobile and accessibility behavior. The database-level overlap constraint is implemented but has not yet been independently integration-tested.
 
 Project maturity is not a quality rating. Planned features are excluded from defect counts; implemented behavior and security are assessed against evidence. [Evaluation rubric](https://github.com/lx-obsidian-labs/lx-obsidian-labs/blob/main/PORTFOLIO_EVALUATION.md).
 
@@ -20,8 +20,10 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and Postgres
   programme, FAQ and policies.
 - **Booking** — a four-step flow (service → extras → date/time → details) with
   real availability: opening hours, Sundays closed, 60-day horizon, two-hour
-  minimum notice, 15-minute buffer and double-booking protection. Nothing is
-  charged online; every booking is a request the studio confirms.
+  minimum notice, 15-minute availability buffer and a PostgreSQL overlap
+  constraint. The constraint uses a fixed 15-minute buffer and still needs
+  integration testing. Nothing is charged online; every booking is a request
+  the studio confirms.
 - **Appointment pages** — a shareable `/appointment/REF` page and an `.ics`
   download for the client's calendar.
 - **The Vault** — filterable product catalogue with condition grades, variants
@@ -52,6 +54,7 @@ Open http://localhost:3000. The owner desk is at `/admin`.
 Without `DATABASE_URL`, local development writes to `.data/store.json` (git-ignored). In Vercel/AWS Lambda environments, database operations now fail closed when `DATABASE_URL` is missing rather than acknowledging temporary storage as durable. Configure and verify a persistent database before deploying.
 
 ```bash
+npm test
 npm run typecheck
 npm run lint
 npm run build
