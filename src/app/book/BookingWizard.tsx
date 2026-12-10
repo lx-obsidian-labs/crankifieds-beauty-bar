@@ -859,7 +859,7 @@ export function BookingWizard({ today, horizonEnd, initialService }: Props) {
               )}
 
               {serverError && (
-                <div className="mt-6 border border-red-900/20 bg-red-900/5 p-4 text-[12.5px] leading-relaxed text-red-900">
+                <div role="alert" className="mt-6 border border-red-900/20 bg-red-900/5 p-4 text-[12.5px] leading-relaxed text-red-900">
                   {serverError}
                 </div>
               )}
